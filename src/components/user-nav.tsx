@@ -9,10 +9,10 @@ export async function UserNav() {
   if (!user) {
     return (
       <div className="flex items-center gap-4 text-sm">
-        <Link href="/login" className="hover:underline">
+        <Link href="/login" className="whitespace-nowrap hover:underline">
           Sign in
         </Link>
-        <Link href="/signup" className="rounded-md bg-zinc-900 px-3 py-1.5 text-white dark:bg-zinc-100 dark:text-zinc-900">
+        <Link href="/signup" className="whitespace-nowrap rounded-md bg-zinc-900 px-3 py-1.5 text-white dark:bg-zinc-100 dark:text-zinc-900">
           Sign up
         </Link>
       </div>
@@ -20,12 +20,12 @@ export async function UserNav() {
   }
 
   return (
-    <div className="flex items-center gap-4 text-sm">
-      <Link href={ROLE_HOME[user.role]} className="hover:underline">
-        {user.name} <span className="text-zinc-500">({ROLE_LABEL[user.role]})</span>
+    <div className="flex min-w-0 items-center gap-4 text-sm">
+      <Link href={ROLE_HOME[user.role]} className="min-w-0 truncate hover:underline">
+        {user.name} <span className="hidden text-zinc-500 sm:inline">({ROLE_LABEL[user.role]})</span>
       </Link>
       <form action={logout}>
-        <button type="submit" className="hover:underline">
+        <button type="submit" className="whitespace-nowrap hover:underline">
           Sign out
         </button>
       </form>
